@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vinit Shimpi · AWS Cloud & DevOps Engineer</title>
+<meta name="description" content="Vinit Shimpi — AWS Cloud Support Engineer and DevOps learner from Pune building serverless, Docker, CI/CD and Kubernetes projects. #buildwithvinit">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#070b16;--panel:#0d1426;--panel2:#111b33;--text:#eef3ff;--muted:#9fb0d0;--cyan:#22d3ee;--blue:#3b82f6;--purple:#a855f7;--orange:#f97316;--green:#22c55e;--line:rgba(148,180,255,.16)}
+html{scroll-behavior:smooth}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(1000px 600px at 85% -10%,rgba(168,85,247,.28),transparent 60%),radial-gradient(900px 600px at 0% 10%,rgba(34,211,238,.18),transparent 55%),var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(7,11,22,.78);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px;flex-wrap:wrap}
+.logo{font-weight:900;letter-spacing:.02em}.logo span{background:linear-gradient(90deg,var(--cyan),var(--purple),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.navlinks{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:14px}.navlinks a:hover{color:#fff}
+.hero{padding:78px 0 52px}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(34,197,94,.4);color:#86efac;background:rgba(34,197,94,.08);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-.03em;margin:20px 0 16px}
+.grad{background:linear-gradient(90deg,var(--cyan),var(--blue),var(--purple),var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:760px;color:var(--muted);font-size:18px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{padding:12px 20px;border-radius:12px;font-weight:800;border:1px solid var(--line);background:var(--panel2)}
+.btn.primary{background:linear-gradient(90deg,var(--blue),var(--purple));border:0;color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:36px}
+.stat,.card{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:18px;padding:20px}
+.stat b{font-size:28px;display:block}.stat span{color:var(--muted);font-size:13px}
+section{padding:54px 0}
+h2{font-size:34px;letter-spacing:-.02em;margin-bottom:8px}
+.sub{color:var(--muted);max-width:760px;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card h3{font-size:20px;margin:10px 0 8px}.card p{color:var(--muted);font-size:15px}
+.icon{font-size:30px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tag{font-size:12px;font-weight:700;color:#bfdbfe;background:rgba(59,130,246,.13);border:1px solid rgba(59,130,246,.25);padding:4px 10px;border-radius:999px}
+.links{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px;font-weight:800;color:var(--cyan);font-size:14px}
+.pipeline{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px;overflow:hidden}
+.stages{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding:10px 2px 18px}
+.stage{min-width:138px;flex:1;text-align:center;padding:18px 10px;border:1px solid var(--line);border-radius:16px;background:#0a1122;opacity:.45;transition:.45s}
+.stage .ic{font-size:30px}.stage b{display:block;margin-top:6px}.stage small{color:var(--muted)}
+.stage.active{opacity:1;border-color:var(--cyan);box-shadow:0 0 24px rgba(34,211,238,.25);transform:translateY(-4px)}
+.stage.done{opacity:1;border-color:rgba(34,197,94,.55)}
+.arrow{align-self:center;padding:0 6px;color:var(--muted);font-weight:900}
+.log{background:#050914;border:1px solid var(--line);border-radius:14px;padding:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;min-height:150px;white-space:pre-wrap;color:#a5f3fc}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.skills ul{list-style:none;color:var(--muted)}.skills li{padding:5px 0;border-bottom:1px dashed rgba(148,180,255,.12)}
+.timeline{display:grid;gap:14px}
+footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted)}
+@media(max-width:640px){.hero{padding-top:48px}.navlinks{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="#top">Vinit <span>Shimpi</span></a>
+<div class="navlinks"><a href="#projects">Projects</a><a href="#pipeline">Pipeline</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+</nav></div></header>
+
+<main id="top" class="wrap">
+<div class="hero">
+<span class="badge"><span class="dot"></span> Open to fresher DevOps / Cloud roles · Remote, hybrid &amp; on-site across India</span>
+<h1>Vinit Shimpi<br><span class="grad">AWS Cloud &amp; DevOps Engineer</span></h1>
+<p class="lead">I build AWS infrastructure, automate CI/CD pipelines and keep applications healthy. Based in Pune, Maharashtra — learning by shipping real projects: serverless chat, Docker, Jenkins, Terraform and Kubernetes.</p>
+<div class="btns">
+<a class="btn primary" href="#projects">View projects</a>
+<a class="btn" href="https://github.com/vinitshimpi4-cell" target="_blank" rel="noopener">GitHub</a>
+<a class="btn" href="https://www.linkedin.com/in/vinit-shimpi-7a432b436/" target="_blank" rel="noopener">LinkedIn</a>
+<a class="btn" href="mailto:vinitshimpi4@gmail.com">Email me</a>
+</div>
+<div class="stats">
+<div class="stat"><b>10+</b><span>Hands-on cloud &amp; DevOps projects</span></div>
+<div class="stat"><b>4</b><span>Lambda functions in serverless chat</span></div>
+<div class="stat"><b>5/5</b><span>Automated tests passing in CI</span></div>
+<div class="stat"><b>#buildwithvinit</b><span>Building in public, every week</span></div>
+</div>
+</div>
+
+<section id="pipeline">
+<h2>Interactive CI/CD pipeline</h2>
+<p class="sub">The same flow my projects use: push code, run tests, build a Docker image, deploy to Kubernetes, deliver on AWS. Press run and watch it move.</p>
+<div class="pipeline">
+<div class="stages" id="stages">
+<div class="stage"><div class="ic">💻</div><b>Code</b><small>GitHub</small></div><div class="arrow">→</div>
+<div class="stage"><div class="ic">🧪</div><b>Test</b><small>Automated tests</small></div><div class="arrow">→</div>
+<div class="stage"><div class="ic">🐳</div><b>Build</b><small>Docker image</small></div><div class="arrow">→</div>
+<div class="stage"><div class="ic">📦</div><b>Push</b><small>GHCR / ECR</small></div><div class="arrow">→</div>
+<div class="stage"><div class="ic">☸️</div><b>Deploy</b><small>Kubernetes</small></div><div class="arrow">→</div>
+<div class="stage"><div class="ic">☁️</div><b>Delivery</b><small>AWS</small></div>
+</div>
+<div class="btns" style="margin:0 0 16px">
+<button class="btn primary" id="runBtn" type="button">▶ Run pipeline</button>
+<button class="btn" id="failBtn" type="button">Simulate test failure</button>
+</div>
+<div class="log" id="log">Pipeline idle. Press “Run pipeline” to start…</div>
+</div>
+</section>
+
+<section id="projects">
+<h2>Featured projects</h2>
+<p class="sub">Real, deployed and documented work — not tutorial copies. Each project links to its public repository or live demo.</p>
+<div class="grid">
+
+<article class="card"><div class="icon">💬</div><h3>Serverless WhatsApp-Style Chat</h3>
+<p>Real-time chat on AWS Lambda, API Gateway WebSocket and DynamoDB. One CloudFormation YAML creates all 20 resources — 4 Lambdas with separate $connect, $disconnect, sendMessage and $default integrations.</p>
+<div class="tags"><span class="tag">Lambda</span><span class="tag">API Gateway</span><span class="tag">DynamoDB</span><span class="tag">CloudFormation</span></div>
+<div class="links"><a href="https://github.com/vinitshimpi4-cell/whatsapp-chat-serverless" target="_blank" rel="noopener">Repository →</a><a href="https://vinitshimpi4-cell.github.io/whatsapp-chat-serverless/" target="_blank" rel="noopener">Live demo →</a></div></article>
+
+<article class="card"><div class="icon">🛡️</div><h3>AccuKnox DevOps Assignment</h3>
+<p>Node.js app with multi-stage Dockerfile, GitHub Actions CI/CD (test → build/push → deploy), Kubernetes manifests with rolling updates and health probes, plus 4 tested automation scripts. Pipeline runs all green.</p>
+<div class="tags"><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Kubernetes</span><span class="tag">Python / Bash</span></div>
+<div class="links"><a href="https://github.com/vinitshimpi4-cell/accuknox-devops-assignment" target="_blank" rel="noopener">Repository →</a><a href="https://vinitshimpi4-cell.github.io/accuknox-devops-assignment/" target="_blank" rel="noopener">Live demo →</a></div></article>
+
+<article class="card"><div class="icon">⚡</div><h3>Real-Time Chat Application</h3>
+<p>Serverless WebSocket chat with WhatsApp-style UI, join notifications, optimistic rendering and stale-connection cleanup. Published as an article on AWS Builder Center.</p>
+<div class="tags"><span class="tag">Serverless</span><span class="tag">WebSocket</span><span class="tag">AWS Builder Center</span></div>
+<div class="links"><a href="https://github.com/vinitshimpi4-cell/realtime-chat-aws-websocket" target="_blank" rel="noopener">Repository →</a><a href="https://vinitshimpi4-cell.github.io/realtime-chat-aws-websocket/" target="_blank" rel="noopener">Live demo →</a></div></article>
+
+<article class="card"><div class="icon">🌐</div><h3>5 Websites on One EC2 with NGINX</h3>
+<p>Five websites hosted on a single EC2 instance using NGINX server blocks on ports 8080–8084, with branded documentation, a 10-error troubleshooting runbook and a premium presentation.</p>
+<div class="tags"><span class="tag">EC2</span><span class="tag">NGINX</span><span class="tag">Linux</span></div>
+<div class="links"><a href="https://github.com/vinitshimpi4-cell" target="_blank" rel="noopener">GitHub profile →</a></div></article>
+
+<article class="card"><div class="icon">🎬</div><h3>Netflix Clone — Jenkins CI/CD</h3>
+<p>Jenkins Freestyle pipeline on EC2: checkout → validate → Docker build → test → push to Docker Hub → deploy container on port 8081. Finished: SUCCESS, documented end to end.</p>
+<div class="tags"><span class="tag">Jenkins</span><span class="tag">Docker</span><span class="tag">EC2</span><span class="tag">CI/CD</span></div>
+<div class="links"><a href="https://github.com/vinitshimpi4-cell/netflix-jenkins-1947" target="_blank" rel="noopener">Repository →</a></div></article>
+
+<article class="card"><div class="icon">🏗️</div><h3>Streamflix — Terraform on AWS</h3>
+<p>Infrastructure as Code with Terraform: 9 resources applied to host a streaming landing page on S3 static website hosting, from an EC2 workstation with AWS CLI v2.</p>
+<div class="tags"><span class="tag">Terraform</span><span class="tag">S3</span><span class="tag">IaC</span></div>
+<div class="links"><a href="https://github.com/vinitshimpi4-cell/terraform-netflix-project" target="_blank" rel="noopener">Repository →</a></div></article>
+
+<article class="card"><div class="icon">🚢</div><h3>Netflix on ECS &amp; ECR</h3>
+<p>Container deployment package: VPC, ALB, ECR with scan-on-push, ECS Fargate service with health checks — one GUI-uploaded CloudFormation YAML creates the full stack.</p>
+<div class="tags"><span class="tag">ECS Fargate</span><span class="tag">ECR</span><span class="tag">ALB</span><span class="tag">CloudFormation</span></div>
+<div class="links"><a href="https://github.com/vinitshimpi4-cell" target="_blank" rel="noopener">GitHub profile →</a></div></article>
+
+</div>
+</section>
+
+<section id="skills">
+<h2>Technical skills</h2>
+<p class="sub">Honest skill map — tools I have used in projects, and what I am currently learning.</p>
+<div class="skills">
+<div class="card"><h3>☁️ AWS Cloud</h3><ul><li>EC2 · S3 · VPC · IAM</li><li>RDS · CloudWatch · SNS</li><li>Lambda · API Gateway · DynamoDB</li><li>ECS · ECR · ALB</li></ul></div>
+<div class="card"><h3>🏗️ IaC &amp; Delivery</h3><ul><li>CloudFormation (GUI YAML)</li><li>Terraform</li><li>Jenkins CI/CD</li><li>GitHub Actions</li></ul></div>
+<div class="card"><h3>🐳 Containers</h3><ul><li>Docker (multi-stage builds)</li><li>NGINX</li><li>Kubernetes — currently learning</li><li>Ansible — currently learning</li></ul></div>
+<div class="card"><h3>🐧 Systems &amp; Scripting</h3><ul><li>Linux (Amazon Linux, Ubuntu)</li><li>Bash · Python basics</li><li>Git &amp; GitHub</li><li>Troubleshooting &amp; runbooks</li></ul></div>
+</div>
+</section>
+
+<section id="about">
+<h2>About me</h2>
+<div class="timeline">
+<div class="card"><h3>🎓 Education</h3><p>Bachelor of Commerce (B.Com), 2026 — 76%, Deogiri College, Sambhajinagar (Dr. Babasaheb Ambedkar Marathwada University). Career changer into cloud, proving skills through shipped projects.</p></div>
+<div class="card"><h3>📚 Currently pursuing</h3><p>DevOps with AWS (Career Xpress) at Itvedant — Docker, Jenkins CI/CD, Kubernetes, Terraform, Ansible, Monitoring &amp; Logging. AWS Cloud Quest: Cloud Practitioner completed on AWS Skill Builder.</p></div>
+<div class="card"><h3>✍️ Building in public</h3><p>Published on AWS Builder Center (@buildwithvinit) and sharing project documentation, runbooks and explainer videos under #buildwithvinit.</p>
+<div class="links"><a href="https://builder.aws.com/content/3NMeCsc70BiwPgoXHye0PuqlIOJ/building-a-serverless-real-time-chat-application-using-aws-lambda-api-gateway-and-dynamodb" target="_blank" rel="noopener">Read my AWS article →</a></div></div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Get in touch</h2>
+<p class="sub">Looking for a fresher DevOps / Cloud Support engineer who learns fast and ships? Let’s talk.</p>
+<div class="btns">
+<a class="btn primary" href="mailto:vinitshimpi4@gmail.com">vinitshimpi4@gmail.com</a>
+<a class="btn" href="https://www.linkedin.com/in/vinit-shimpi-7a432b436/" target="_blank" rel="noopener">LinkedIn</a>
+<a class="btn" href="https://github.com/vinitshimpi4-cell" target="_blank" rel="noopener">GitHub</a>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">
+<p><b>Vinit Shimpi</b> · Pune, Maharashtra · AWS Cloud &amp; DevOps</p>
+<p>#buildwithvinit · Built as a static site — ready for Amazon S3 + CloudFront or GitHub Pages.</p>
+</div></footer>
+
+<script>
+const stages=[...document.querySelectorAll('.stage')];
+const log=document.getElementById('log');
+const lines=[
+['💻 Code pushed to main — pipeline triggered by GitHub Actions'],
+['🧪 Running automated tests… 5/5 PASS'],
+['🐳 Building multi-stage Docker image… non-root, healthcheck OK'],
+['📦 Pushing image to registry… latest + commit tag'],
+['☸️ Deploying to Kubernetes… rolling update, probes healthy'],
+['☁️ Delivered on AWS — application is UP ✅']
+];
+let timer=null;
+function run(fail){
+  clearInterval(timer);
+  stages.forEach(s=>s.className='stage');
+  log.textContent='';
+  let i=0;
+  const step=()=>{
+    if(i>0){stages[i-1].classList.remove('active');stages[i-1].classList.add('done');}
+    if(fail && i===2){
+      stages[1].classList.remove('done');stages[1].style.borderColor='#ef4444';
+      log.textContent+='\n❌ Tests FAILED — pipeline stopped. Nothing moves to production.';
+      return;
+    }
+    if(i>=stages.length){log.textContent+='\n🎉 Pipeline finished: SUCCESS';return;}
+    stages[i].classList.add('active');
+    log.textContent+=(i?'\n':'')+lines[i][0];
+    i++;timer=setTimeout(step,850);
+  };
+  step();
+}
+document.getElementById('runBtn').addEventListener('click',()=>run(false));
+document.getElementById('failBtn').addEventListener('click',()=>run(true));
+</script>
+</body>
+</html>
